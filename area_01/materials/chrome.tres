@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://be4pjd5jx6ncr"]
+
+[ext_resource type="Texture2D" uid="uid://clkp3u4ymnim7" path="res://apartment/textures/dirt.png" id="1_2o6qr"]
+
+[resource]
+albedo_color = Color(0.85, 0.83, 0.78, 1)
+albedo_texture = ExtResource("1_2o6qr")
+metallic = 0.6
+metallic_specular = 0.15
+roughness = 0.3
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

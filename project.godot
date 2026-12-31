@@ -11,13 +11,15 @@ config_version=5
 [application]
 
 config/name="test-game"
-run/main_scene="uid://deuho47bucbip"
+run/main_scene="res://area_01/area_01.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+CoverLoader="*res://cover/cover_loader.gd"
+RetroAnimation="*res://retro_animation.gd"
 
 [display]
 

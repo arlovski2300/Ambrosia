@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dlkjv7b75uqaf"]
+
+[ext_resource type="Texture2D" uid="uid://cb7k0ooey4r7r" path="res://area_01/textures/floor_tile.png" id="1_pvqv2"]
+
+[resource]
+albedo_color = Color(0.8, 0.78, 0.68, 1)
+albedo_texture = ExtResource("1_pvqv2")
+metallic_specular = 0.15
+roughness = 0.4
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

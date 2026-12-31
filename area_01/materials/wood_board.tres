@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://qw5gb520lwbg"]
+
+[ext_resource type="Texture2D" uid="uid://b5sgoevk0kj2k" path="res://area_01/textures/planks.png" id="1_2ch8j"]
+
+[resource]
+albedo_color = Color(0.95, 0.85, 0.75, 1)
+albedo_texture = ExtResource("1_2ch8j")
+metallic_specular = 0.15
+roughness = 0.9
+uv1_scale = Vector3(0.714286, 0.714286, 0.714286)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

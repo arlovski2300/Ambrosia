@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b7ojp3p7yiemm"]
+
+[ext_resource type="Texture2D" uid="uid://bfj8qk5gv5xwa" path="res://area_01/textures/sidewalk.png" id="1_2r2mv"]
+
+[resource]
+albedo_color = Color(0.8, 0.76, 0.68, 1)
+albedo_texture = ExtResource("1_2r2mv")
+metallic_specular = 0.15
+roughness = 0.75
+uv1_scale = Vector3(0.416667, 0.416667, 0.416667)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

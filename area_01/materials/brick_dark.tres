@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://mjbh3cc7v1ne"]
+
+[ext_resource type="Texture2D" uid="uid://dbfyvq74v61au" path="res://area_01/textures/brick_dark.png" id="1_43uoc"]
+
+[resource]
+albedo_color = Color(0.85, 0.8, 0.75, 1)
+albedo_texture = ExtResource("1_43uoc")
+metallic_specular = 0.15
+roughness = 0.9
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

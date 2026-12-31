@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://db5dmpqkmbjno"]
+
+[ext_resource type="Texture2D" uid="uid://b6h4twihorwha" path="res://area_01/textures/metal.png" id="1_t1ss6"]
+
+[resource]
+albedo_color = Color(0.6, 0.32, 0.2, 1)
+albedo_texture = ExtResource("1_t1ss6")
+metallic = 0.2
+metallic_specular = 0.15
+roughness = 0.8
+uv1_scale = Vector3(0.833333, 0.833333, 0.833333)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

@@ -6,6 +6,12 @@ extends NavigationRegion3D
 
 
 func _ready() -> void:
+	add_to_group("walkable_area")
+	update()
+
+
+## Work it out again. Doors call this when they open.
+func update() -> void:
 	var area := NavigationMesh.new()
 	area.cell_size = 0.05
 	area.cell_height = 0.05

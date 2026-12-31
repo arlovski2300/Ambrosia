@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cutmuegclk8j5" path="res://player.gd" id="1_xlvrj"]
 [ext_resource type="PackedScene" uid="uid://c8r0smsmt0lqd" path="res://models/bishop.glb" id="2_aaydp"]
-[ext_resource type="PackedScene" path="res://apartment/lobby.tscn" id="3_paeaj"]
+[ext_resource type="PackedScene" uid="uid://648odomxtp1" path="res://apartment/lobby.tscn" id="3_paeaj"]
 [ext_resource type="PackedScene" path="res://leonard.tscn" id="4_tvt2r"]
+[ext_resource type="Script" uid="uid://c67yg32td8u78" path="res://area_01/level_door.gd" id="5_fvmqq"]
 [ext_resource type="PackedScene" path="res://dialogue/dialogue_box.tscn" id="5_ogoi0"]
+[ext_resource type="Material" uid="uid://dftgumjol3q88" path="res://area_01/materials/door_paint.tres" id="6_5pof2"]
 [ext_resource type="Script" uid="uid://dborxil1aj6p" path="res://iso_camera.gd" id="6_cam"]
 [ext_resource type="Script" uid="uid://dg8g6w3j1weaq" path="res://retro_look.gd" id="7_look"]
 [ext_resource type="Shader" uid="uid://bycvcb5hstrq0" path="res://retro_look.gdshader" id="8_shader"]
@@ -13,6 +15,9 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_aaydp"]
 radius = 0.3
 height = 1.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_brnye"]
+size = Vector3(1.06, 0.2, 0.08)
 
 [sub_resource type="StandardMaterial3D" id="ring_paint"]
 shading_mode = 0
@@ -34,7 +39,7 @@ shader_parameter/saturation = 1.2
 shader_parameter/crunch = 0.6
 shader_parameter/scroll = Vector2(0, 0)
 
-[node name="ModelTest" type="Node3D" unique_id=899228323]
+[node name="ApartmentOffice" type="Node3D" unique_id=899228323]
 
 [node name="Player" type="CharacterBody3D" parent="." unique_id=1188277800 groups=["player"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.2)
@@ -53,6 +58,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0016546249, 0, 0.000648617
 
 [node name="Leonard" parent="." unique_id=592403078 instance=ExtResource("4_tvt2r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 3.3)
+
+[node name="StreetDoor" type="Node3D" parent="." unique_id=846916787 groups=["clickable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.1)
+script = ExtResource("5_fvmqq")
+leads_to = "res://area_01/area_01.tscn"
+other_door = "ApartmentDoor"
+walk_spot = Vector3(0, 0, -0.7)
+friend_spot = Vector3(-1.2, 0, -0.8)
+
+[node name="Door" type="MeshInstance3D" parent="StreetDoor" unique_id=605350612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+material_override = ExtResource("6_5pof2")
+mesh = SubResource("BoxMesh_brnye")
 
 [node name="WalkableArea" type="NavigationRegion3D" parent="." unique_id=36591232]
 script = ExtResource("9_walk")

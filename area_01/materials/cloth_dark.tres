@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ccwxyjndpt11i"]
+
+[ext_resource type="Texture2D" uid="uid://hfwbppton6ux" path="res://area_01/textures/cloth.png" id="1_8nj7n"]
+
+[resource]
+albedo_color = Color(0.24, 0.22, 0.27, 1)
+albedo_texture = ExtResource("1_8nj7n")
+metallic_specular = 0.15
+uv1_scale = Vector3(1.66667, 1.66667, 1.66667)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2

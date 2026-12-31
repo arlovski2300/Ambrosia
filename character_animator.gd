@@ -5,8 +5,10 @@ extends RefCounted
 ## - Characters snap between a fixed set of directions.
 ## - They start and stop at once.
 
+const RetroAnimation := preload("res://retro_animation.gd")
+
 # ---- Settings you can play with ----
-var frames_per_second := 12.0  ## Lower = choppier.
+var frames_per_second := RetroAnimation.FRAMES_PER_SECOND  ## The same for everyone. Change it there.
 var directions := 16  ## How many ways they can face. Old games used 8 or 16.
 var turn_speed := 720.0  ## Degrees per second.
 var blend_time := 0.1  ## Seconds to switch between standing and walking.
@@ -26,6 +28,7 @@ func _init(character_model: Node3D) -> void:
 	model = character_model
 	facing = model.rotation.y
 	player = model.get_node("AnimationPlayer")
+	player.add_to_group(RetroAnimation.MOVES_ITSELF)
 	player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	for clip in ["Idle_4", "Walking", "Running"]:
 		player.get_animation(clip).loop_mode = Animation.LOOP_LINEAR

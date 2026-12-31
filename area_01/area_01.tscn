@@ -1,0 +1,995 @@
+[gd_scene format=3 uid="uid://wk4ue3igitr1"]
+
+[ext_resource type="Script" uid="uid://cutmuegclk8j5" path="res://player.gd" id="1_xlvrj"]
+[ext_resource type="PackedScene" uid="uid://c8r0smsmt0lqd" path="res://models/bishop.glb" id="2_aaydp"]
+[ext_resource type="PackedScene" path="res://leonard.tscn" id="4_tvt2r"]
+[ext_resource type="PackedScene" path="res://dialogue/dialogue_box.tscn" id="5_ogoi0"]
+[ext_resource type="Script" uid="uid://dborxil1aj6p" path="res://iso_camera.gd" id="6_cam"]
+[ext_resource type="Script" uid="uid://dg8g6w3j1weaq" path="res://retro_look.gd" id="7_look"]
+[ext_resource type="Shader" uid="uid://bycvcb5hstrq0" path="res://retro_look.gdshader" id="8_shader"]
+[ext_resource type="Script" uid="uid://cuj4o3pfjvkrw" path="res://walkable_area.gd" id="9_walk"]
+[ext_resource type="PackedScene" uid="uid://cc8x4gvl265cf" path="res://area_01/models/apartment_alley.glb" id="apartment_alley"]
+[ext_resource type="PackedScene" uid="uid://dpqc8vrl77wmf" path="res://area_01/models/apartment_alley_edge.glb" id="apartment_alley_edge"]
+[ext_resource type="PackedScene" uid="uid://dun5vyui44m5p" path="res://area_01/models/apartment_door.glb" id="apartment_door"]
+[ext_resource type="PackedScene" uid="uid://rg6xwk5mru4j" path="res://area_01/models/apartment_front.glb" id="apartment_front"]
+[ext_resource type="Script" uid="uid://hn02048mlky3" path="res://area_01/bad_light.gd" id="bad_light_s"]
+[ext_resource type="PackedScene" uid="uid://bon5x00o8bl4o" path="res://area_01/models/barrier.glb" id="barrier"]
+[ext_resource type="Script" uid="uid://dksvnpmvwlqjb" path="res://area_01/bystander.gd" id="bystander_s"]
+[ext_resource type="PackedScene" uid="uid://8yaoi2nf61il" path="res://area_01/models/camp.glb" id="camp"]
+[ext_resource type="PackedScene" uid="uid://dme7wsn5xmqkm" path="res://area_01/models/clutter.glb" id="clutter"]
+[ext_resource type="Script" uid="uid://cmc8dhmc16xrv" path="res://area_01/cut_wall.gd" id="cut_wall_s"]
+[ext_resource type="AudioStream" uid="uid://dcfig8lwn7iqf" path="res://area_01/sounds/distant_music.wav" id="distant_music"]
+[ext_resource type="AudioStream" uid="uid://q3pdayej2xeg" path="res://area_01/sounds/drizzle.wav" id="drizzle"]
+[ext_resource type="PackedScene" uid="uid://rdbksvh8gbqd" path="res://area_01/models/dumpster.glb" id="dumpster"]
+[ext_resource type="PackedScene" uid="uid://bpoccwpbmw5mi" path="res://area_01/models/edges.glb" id="edges"]
+[ext_resource type="PackedScene" uid="uid://ccet7ctcvg0mp" path="res://area_01/models/fence.glb" id="fence"]
+[ext_resource type="PackedScene" uid="uid://ggosxbouw57a" path="res://area_01/models/ground.glb" id="ground"]
+[ext_resource type="PackedScene" uid="uid://byjw1gc0l58gw" path="res://area_01/models/homeless_man.glb" id="homeless_man"]
+[ext_resource type="AudioStream" uid="uid://cea5kfbxt7wfs" path="res://area_01/sounds/humming.wav" id="humming"]
+[ext_resource type="PackedScene" uid="uid://dwtygie5kopws" path="res://area_01/models/lane_wall.glb" id="lane_wall"]
+[ext_resource type="PackedScene" uid="uid://dcv5o420mqsrk" path="res://area_01/models/laundry.glb" id="laundry"]
+[ext_resource type="PackedScene" uid="uid://c6sg5q7dw2h3i" path="res://area_01/models/laundry_back.glb" id="laundry_back"]
+[ext_resource type="PackedScene" uid="uid://nlv1q48ps0p8" path="res://area_01/models/laundry_back_edge.glb" id="laundry_back_edge"]
+[ext_resource type="PackedScene" uid="uid://b2g4jj4k22lgk" path="res://area_01/models/laundry_front.glb" id="laundry_front"]
+[ext_resource type="PackedScene" uid="uid://b68hf0q8sygxr" path="res://area_01/models/laundry_front_edge.glb" id="laundry_front_edge"]
+[ext_resource type="PackedScene" uid="uid://p45o4rfe0j1d" path="res://area_01/models/laundry_sign.glb" id="laundry_sign"]
+[ext_resource type="Script" uid="uid://c67yg32td8u78" path="res://area_01/level_door.gd" id="level_door_s"]
+[ext_resource type="AudioStream" uid="uid://b0dgni0588pyw" path="res://area_01/sounds/neon_buzz.wav" id="neon_buzz"]
+[ext_resource type="PackedScene" uid="uid://doj5njpx1ajpk" path="res://area_01/models/old_woman.glb" id="old_woman"]
+[ext_resource type="Shader" uid="uid://cfhv3st7bo1of" path="res://area_01/rain.gdshader" id="rain"]
+[ext_resource type="Script" uid="uid://dyxu43k53wxwj" path="res://area_01/rain.gd" id="rain_s"]
+[ext_resource type="PackedScene" uid="uid://xqhg1ksiqwtf" path="res://area_01/models/sedan.glb" id="sedan"]
+[ext_resource type="PackedScene" uid="uid://bj13188ks1hnr" path="res://area_01/models/sedan_trunk.glb" id="sedan_trunk"]
+[ext_resource type="PackedScene" uid="uid://dcye4w8s8pqva" path="res://area_01/models/shops_end.glb" id="shops_end"]
+[ext_resource type="PackedScene" uid="uid://q1sytfnrmee3" path="res://area_01/models/shops_north.glb" id="shops_north"]
+[ext_resource type="PackedScene" uid="uid://id85mafkwbj2" path="res://area_01/models/shops_west.glb" id="shops_west"]
+[ext_resource type="PackedScene" uid="uid://bw5vpsfhh7ynh" path="res://area_01/models/shops_west_edge.glb" id="shops_west_edge"]
+[ext_resource type="PackedScene" uid="uid://biifictclce58" path="res://area_01/models/streetlamp.glb" id="streetlamp"]
+[ext_resource type="AudioStream" uid="uid://cjh1vvvgar7pp" path="res://area_01/sounds/washing_machine.wav" id="washing_machine"]
+[ext_resource type="AudioStream" uid="uid://ciwok3h0stq8o" path="res://area_01/sounds/wind.wav" id="wind"]
+[ext_resource type="PackedScene" uid="uid://bqhp85op1xla7" path="res://area_01/models/yard_wall.glb" id="yard_wall"]
+
+[sub_resource type="Environment" id="night"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.42, 0.48, 0.5, 1)
+ambient_light_energy = 0.3
+tonemap_mode = 2
+tonemap_exposure = 1.1
+ssao_enabled = true
+ssao_intensity = 2.5
+glow_enabled = true
+glow_intensity = 0.5
+adjustment_enabled = true
+adjustment_contrast = 1.06
+
+[sub_resource type="BoxShape3D" id="box_12_0p4_57"]
+size = Vector3(12, 0.4, 57)
+
+[sub_resource type="BoxShape3D" id="box_18_0p4_4"]
+size = Vector3(18, 0.4, 4)
+
+[sub_resource type="BoxShape3D" id="box_6_0p4_18p5"]
+size = Vector3(6, 0.4, 18.5)
+
+[sub_resource type="BoxShape3D" id="box_2_0p4_11"]
+size = Vector3(2, 0.4, 11)
+
+[sub_resource type="BoxShape3D" id="box_13_0p4_12"]
+size = Vector3(13, 0.4, 12)
+
+[sub_resource type="BoxShape3D" id="box_11_0p4_10"]
+size = Vector3(11, 0.4, 10)
+
+[sub_resource type="BoxShape3D" id="box_18_2p7_0p3"]
+size = Vector3(18, 2.7, 0.3)
+
+[sub_resource type="BoxShape3D" id="box_0p3_2p7_24"]
+size = Vector3(0.3, 2.7, 24)
+
+[sub_resource type="BoxShape3D" id="box_0p3_2p7_11"]
+size = Vector3(0.3, 2.7, 11)
+
+[sub_resource type="BoxShape3D" id="box_0p3_2p7_10p3"]
+size = Vector3(0.3, 2.7, 10.3)
+
+[sub_resource type="BoxShape3D" id="box_11_2p7_0p3"]
+size = Vector3(11, 2.7, 0.3)
+
+[sub_resource type="BoxShape3D" id="box_13_2p7_0p3"]
+size = Vector3(13, 2.7, 0.3)
+
+[sub_resource type="BoxShape3D" id="box_12_2p7_0p3"]
+size = Vector3(12, 2.7, 0.3)
+
+[sub_resource type="BoxShape3D" id="box_0p3_2p7_12p3"]
+size = Vector3(0.3, 2.7, 12.3)
+
+[sub_resource type="BoxShape3D" id="box_0p3_2p7_7p5"]
+size = Vector3(0.3, 2.7, 7.5)
+
+[sub_resource type="BoxShape3D" id="box_2_2p7_0p3"]
+size = Vector3(2, 2.7, 0.3)
+
+[sub_resource type="BoxShape3D" id="box_0p3_3p1_18p5"]
+size = Vector3(0.3, 3.1, 18.5)
+
+[sub_resource type="BoxShape3D" id="box_12_3p1_0p3"]
+size = Vector3(12, 3.1, 0.3)
+
+[sub_resource type="BoxShape3D" id="box_0p3_3p1_19p5"]
+size = Vector3(0.3, 3.1, 19.5)
+
+[sub_resource type="BoxShape3D" id="box_0p3_3p1_15"]
+size = Vector3(0.3, 3.1, 15)
+
+[sub_resource type="BoxShape3D" id="box_25_3p1_0p3"]
+size = Vector3(25, 3.1, 0.3)
+
+[sub_resource type="BoxShape3D" id="box_0p3_3p1_22p5"]
+size = Vector3(0.3, 3.1, 22.5)
+
+[sub_resource type="BoxShape3D" id="box_8_3p1_0p3"]
+size = Vector3(8, 3.1, 0.3)
+
+[sub_resource type="BoxShape3D" id="above_door"]
+size = Vector3(0.25, 0.4, 10)
+
+[sub_resource type="BoxShape3D" id="shop_side"]
+size = Vector3(0.25, 2.7, 4)
+
+[sub_resource type="BoxShape3D" id="box_11_2p7_0p25"]
+size = Vector3(11, 2.7, 0.25)
+
+[sub_resource type="BoxShape3D" id="box_0p9_0p3_2p5"]
+size = Vector3(0.9, 0.3, 2.5)
+
+[sub_resource type="BoxShape3D" id="box_6p4_1p05_0p75"]
+size = Vector3(6.4, 1.05, 0.75)
+
+[sub_resource type="BoxShape3D" id="box_0p9_0p95_0p7"]
+size = Vector3(0.9, 0.95, 0.7)
+
+[sub_resource type="BoxShape3D" id="box_4p8_1p05_0p75"]
+size = Vector3(4.8, 1.05, 0.75)
+
+[sub_resource type="BoxShape3D" id="box_2p4_0p5_0p52"]
+size = Vector3(2.4, 0.5, 0.52)
+
+[sub_resource type="BoxShape3D" id="box_2p4_0p9_0p9"]
+size = Vector3(2.4, 0.9, 0.9)
+
+[sub_resource type="BoxShape3D" id="box_0p72_0p8_0p54"]
+size = Vector3(0.72, 0.8, 0.54)
+
+[sub_resource type="BoxShape3D" id="box_0p6_1p5_0p9"]
+size = Vector3(0.6, 1.5, 0.9)
+
+[sub_resource type="BoxShape3D" id="box_0p4_0p75_0p4"]
+size = Vector3(0.4, 0.75, 0.4)
+
+[sub_resource type="BoxShape3D" id="box_0p6_1p3_0p6"]
+size = Vector3(0.6, 1.3, 0.6)
+
+[sub_resource type="BoxShape3D" id="box_0p5_0p9_0p5"]
+size = Vector3(0.5, 0.9, 0.5)
+
+[sub_resource type="BoxShape3D" id="box_1p92_0p95_5p2"]
+size = Vector3(1.92, 0.95, 5.2)
+
+[sub_resource type="BoxShape3D" id="box_1p6_0p5_2p2"]
+size = Vector3(1.6, 0.5, 2.2)
+
+[sub_resource type="BoxShape3D" id="box_2p3_1p35_1p36"]
+size = Vector3(2.3, 1.35, 1.36)
+
+[sub_resource type="BoxShape3D" id="box_0p8_0p9_1p75"]
+size = Vector3(0.8, 0.9, 1.75)
+
+[sub_resource type="BoxShape3D" id="box_1p5_0p8_1p2"]
+size = Vector3(1.5, 0.8, 1.2)
+
+[sub_resource type="BoxShape3D" id="box_1p55_0p6_2"]
+size = Vector3(1.55, 0.6, 2)
+
+[sub_resource type="BoxShape3D" id="box_0p4_0p5_0p9"]
+size = Vector3(0.4, 0.5, 0.9)
+
+[sub_resource type="BoxShape3D" id="box_0p2_2p3_12"]
+size = Vector3(0.2, 2.3, 12)
+
+[sub_resource type="BoxShape3D" id="box_8_2p3_0p2"]
+size = Vector3(8, 2.3, 0.2)
+
+[sub_resource type="BoxShape3D" id="box_7_1p2_0p2"]
+size = Vector3(7, 1.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="box_0p2_1p2_4p8"]
+size = Vector3(0.2, 1.2, 4.8)
+
+[sub_resource type="BoxShape3D" id="box_0p2_2p7_0p2"]
+size = Vector3(0.2, 2.7, 0.2)
+
+[sub_resource type="BoxShape3D" id="box_0p24_2p7_0p24"]
+size = Vector3(0.24, 2.7, 0.24)
+
+[sub_resource type="CapsuleShape3D" id="HomelessMan"]
+radius = 0.35
+height = 1.4
+
+[sub_resource type="CapsuleShape3D" id="OldWoman"]
+radius = 0.3
+height = 1.4
+
+[sub_resource type="ParticleProcessMaterial" id="rain_fall"]
+particle_flag_align_y = true
+emission_shape = 3
+emission_box_extents = Vector3(11, 0.5, 11)
+direction = Vector3(-0.12, -1, 0.08)
+spread = 1.5
+initial_velocity_min = 10.0
+initial_velocity_max = 13.0
+collision_mode = 2
+
+[sub_resource type="ShaderMaterial" id="rain_paint"]
+render_priority = 0
+shader = ExtResource("rain")
+shader_parameter/color = Color(0.5, 0.56, 0.66, 0.22)
+
+[sub_resource type="BoxMesh" id="rain_drop"]
+material = SubResource("rain_paint")
+size = Vector3(0.015, 0.32, 0.015)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_aaydp"]
+radius = 0.3
+height = 1.9
+
+[sub_resource type="StandardMaterial3D" id="ring_paint"]
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.25, 1)
+
+[sub_resource type="TorusMesh" id="ring"]
+material = SubResource("ring_paint")
+inner_radius = 0.17
+outer_radius = 0.23
+
+[sub_resource type="ShaderMaterial" id="picture"]
+shader = ExtResource("8_shader")
+shader_parameter/pixel_size = 3.0
+shader_parameter/color_levels = 9.0
+shader_parameter/speckle = 1.0
+shader_parameter/brightness = 1.35
+shader_parameter/contrast = 1.15
+shader_parameter/saturation = 1.2
+shader_parameter/crunch = 0.6
+shader_parameter/scroll = Vector2(0, 0)
+
+[node name="Area01" type="Node3D" unique_id=143010387]
+
+[node name="Mood" type="WorldEnvironment" parent="." unique_id=1867243309]
+environment = SubResource("night")
+
+[node name="Ground" type="Node3D" parent="." unique_id=14467695]
+
+[node name="Model" parent="Ground" unique_id=1405822965 instance=ExtResource("ground")]
+
+[node name="Street" type="StaticBody3D" parent="Ground" unique_id=2006392936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, -3.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Ground/Street" unique_id=131659266]
+shape = SubResource("box_12_0p4_57")
+
+[node name="Alley" type="StaticBody3D" parent="Ground" unique_id=1722881004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, -0.2, 3.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Ground/Alley" unique_id=263037281]
+shape = SubResource("box_18_0p4_4")
+
+[node name="Lane" type="StaticBody3D" parent="Ground" unique_id=1532192069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, -0.2, -7.75)
+
+[node name="Shape" type="CollisionShape3D" parent="Ground/Lane" unique_id=722274592]
+shape = SubResource("box_6_0p4_18p5")
+
+[node name="Behind" type="StaticBody3D" parent="Ground" unique_id=1209381116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, -0.2, -11.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Ground/Behind" unique_id=1462387427]
+shape = SubResource("box_2_0p4_11")
+
+[node name="CrossStreet" type="StaticBody3D" parent="Ground" unique_id=1073243458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, -0.2, -26)
+
+[node name="Shape" type="CollisionShape3D" parent="Ground/CrossStreet" unique_id=821375670]
+shape = SubResource("box_13_0p4_12")
+
+[node name="LaundryFloor" type="StaticBody3D" parent="Ground" unique_id=1914780725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, -0.2, 9)
+
+[node name="Shape" type="CollisionShape3D" parent="Ground/LaundryFloor" unique_id=1861420931]
+shape = SubResource("box_11_0p4_10")
+
+[node name="NearWalls" type="Node3D" parent="." unique_id=2031078086]
+
+[node name="Edges" parent="NearWalls" unique_id=1514885893 instance=ExtResource("edges")]
+
+[node name="AlleySouth" type="StaticBody3D" parent="NearWalls" unique_id=1062280122 groups=["cutaway"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1.35, 5.65)
+
+[node name="Shape" type="CollisionShape3D" parent="NearWalls/AlleySouth" unique_id=446047882]
+shape = SubResource("box_18_2p7_0p3")
+
+[node name="EastNorth" type="StaticBody3D" parent="NearWalls" unique_id=1741796079 groups=["cutaway"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.15, 1.35, -8)
+
+[node name="Shape" type="CollisionShape3D" parent="NearWalls/EastNorth" unique_id=490871369]
+shape = SubResource("box_0p3_2p7_24")
+
+[node name="EastSouth" type="StaticBody3D" parent="NearWalls" unique_id=452243207 groups=["cutaway"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.15, 1.35, 19.5)
+
+[node name="Shape" type="CollisionShape3D" parent="NearWalls/EastSouth" unique_id=1003289361]
+shape = SubResource("box_0p3_2p7_11")
+
+[node name="LaundryEast" type="StaticBody3D" parent="NearWalls" unique_id=1536677532 groups=["cutaway"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.15, 1.35, 9.15)
+
+[node name="Shape" type="CollisionShape3D" parent="NearWalls/LaundryEast" unique_id=6491763]
+shape = SubResource("box_0p3_2p7_10p3")
+
+[node name="LaundrySouth" type="StaticBody3D" parent="NearWalls" unique_id=1677932867 groups=["cutaway"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 1.35, 14.15)
+
+[node name="Shape" type="CollisionShape3D" parent="NearWalls/LaundrySouth" unique_id=1870532120]
+shape = SubResource("box_11_2p7_0p3")
+
+[node name="CrossSouth" type="StaticBody3D" parent="NearWalls" unique_id=2011532398 groups=["cutaway"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1.35, -19.85)
+
+[node name="Shape" type="CollisionShape3D" parent="NearWalls/CrossSouth" unique_id=376855592]
+shape = SubResource("box_13_2p7_0p3")
+
+[node name="StreetSouth" type="StaticBody3D" parent="NearWalls" unique_id=1097631365 groups=["cutaway"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 25.15)
+
+[node name="Shape" type="CollisionShape3D" parent="NearWalls/StreetSouth" unique_id=716200606]
+shape = SubResource("box_12_2p7_0p3")
+
+[node name="CrossEast" type="StaticBody3D" parent="NearWalls" unique_id=531796759 groups=["cutaway"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.15, 1.35, -25.85)
+
+[node name="Shape" type="CollisionShape3D" parent="NearWalls/CrossEast" unique_id=2120645957]
+shape = SubResource("box_0p3_2p7_12p3")
+
+[node name="LaneEast" type="StaticBody3D" parent="NearWalls" unique_id=301164446 groups=["cutaway"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.85, 1.35, -2.25)
+
+[node name="Shape" type="CollisionShape3D" parent="NearWalls/LaneEast" unique_id=344362536]
+shape = SubResource("box_0p3_2p7_7p5")
+
+[node name="BehindSouth" type="StaticBody3D" parent="NearWalls" unique_id=2112262160 groups=["cutaway"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1.35, -5.85)
+
+[node name="Shape" type="CollisionShape3D" parent="NearWalls/BehindSouth" unique_id=1505696506]
+shape = SubResource("box_2_2p7_0p3")
+
+[node name="BehindEast" type="StaticBody3D" parent="NearWalls" unique_id=922050081 groups=["cutaway"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.85, 1.35, -11.5)
+
+[node name="Shape" type="CollisionShape3D" parent="NearWalls/BehindEast" unique_id=1329631910]
+shape = SubResource("box_0p3_2p7_11")
+
+[node name="FarWalls" type="Node3D" parent="." unique_id=1918868756]
+
+[node name="ApartmentFront" type="Node3D" parent="FarWalls" unique_id=551133941]
+
+[node name="Wall" parent="FarWalls/ApartmentFront" unique_id=1537429065 instance=ExtResource("apartment_front")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -7.75)
+
+[node name="Body" type="StaticBody3D" parent="FarWalls/ApartmentFront" unique_id=451327658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.15, 1.55, -7.75)
+
+[node name="Shape" type="CollisionShape3D" parent="FarWalls/ApartmentFront/Body" unique_id=1163038019]
+shape = SubResource("box_0p3_3p1_18p5")
+
+[node name="ApartmentAlley" type="Node3D" parent="FarWalls" unique_id=1155876046]
+script = ExtResource("cut_wall_s")
+
+[node name="Wall" parent="FarWalls/ApartmentAlley" unique_id=264987485 instance=ExtResource("apartment_alley")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 1.5)
+
+[node name="Edge" parent="FarWalls/ApartmentAlley" unique_id=1914147981 instance=ExtResource("apartment_alley_edge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 1.5)
+
+[node name="Body" type="StaticBody3D" parent="FarWalls/ApartmentAlley" unique_id=1730776376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1.55, 1.35)
+
+[node name="Shape" type="CollisionShape3D" parent="FarWalls/ApartmentAlley/Body" unique_id=1373941271]
+shape = SubResource("box_12_3p1_0p3")
+
+[node name="ShopsWest" type="Node3D" parent="FarWalls" unique_id=659731893]
+script = ExtResource("cut_wall_s")
+reach = 7
+
+[node name="Wall" parent="FarWalls/ShopsWest" unique_id=822117554 instance=ExtResource("shops_west")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 15.25)
+
+[node name="Edge" parent="FarWalls/ShopsWest" unique_id=811247470 instance=ExtResource("shops_west_edge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 15.25)
+
+[node name="Body" type="StaticBody3D" parent="FarWalls/ShopsWest" unique_id=1356884239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.15, 1.55, 15.25)
+
+[node name="Shape" type="CollisionShape3D" parent="FarWalls/ShopsWest/Body" unique_id=381571801]
+shape = SubResource("box_0p3_3p1_19p5")
+
+[node name="ShopsNorth" type="Node3D" parent="FarWalls" unique_id=84640276]
+
+[node name="Wall" parent="FarWalls/ShopsNorth" unique_id=1253730916 instance=ExtResource("shops_north")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -24.5)
+
+[node name="Body" type="StaticBody3D" parent="FarWalls/ShopsNorth" unique_id=662187586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.15, 1.55, -24.5)
+
+[node name="Shape" type="CollisionShape3D" parent="FarWalls/ShopsNorth/Body" unique_id=652409092]
+shape = SubResource("box_0p3_3p1_15")
+
+[node name="ShopsEnd" type="Node3D" parent="FarWalls" unique_id=1192429337]
+
+[node name="Wall" parent="FarWalls/ShopsEnd" unique_id=1809254490 instance=ExtResource("shops_end")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -32)
+
+[node name="Body" type="StaticBody3D" parent="FarWalls/ShopsEnd" unique_id=344829539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.55, -32.15)
+
+[node name="Shape" type="CollisionShape3D" parent="FarWalls/ShopsEnd/Body" unique_id=126656915]
+shape = SubResource("box_25_3p1_0p3")
+
+[node name="LaneWall" type="Node3D" parent="FarWalls" unique_id=2133435655]
+
+[node name="Wall" parent="FarWalls/LaneWall" unique_id=2070074189 instance=ExtResource("lane_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -5.75)
+
+[node name="Body" type="StaticBody3D" parent="FarWalls/LaneWall" unique_id=993014076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.15, 1.55, -5.75)
+
+[node name="Shape" type="CollisionShape3D" parent="FarWalls/LaneWall/Body" unique_id=1308821271]
+shape = SubResource("box_0p3_3p1_22p5")
+
+[node name="YardWall" type="Node3D" parent="FarWalls" unique_id=1870315044]
+
+[node name="Wall" parent="FarWalls/YardWall" unique_id=1143123077 instance=ExtResource("yard_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -17)
+
+[node name="Body" type="StaticBody3D" parent="FarWalls/YardWall" unique_id=675141864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1.55, -17.15)
+
+[node name="Shape" type="CollisionShape3D" parent="FarWalls/YardWall/Body" unique_id=1797409007]
+shape = SubResource("box_8_3p1_0p3")
+
+[node name="LaundryFront" type="Node3D" parent="FarWalls" unique_id=653823848]
+script = ExtResource("cut_wall_s")
+reach = 18
+
+[node name="Wall" parent="FarWalls/LaundryFront" unique_id=976490271 instance=ExtResource("laundry_front")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 9)
+
+[node name="Edge" parent="FarWalls/LaundryFront" unique_id=102784047 instance=ExtResource("laundry_front_edge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 9)
+
+[node name="Body" type="StaticBody3D" parent="FarWalls/LaundryFront" unique_id=223679695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.125, 1.35, 9)
+
+[node name="Shape" type="CollisionShape3D" parent="FarWalls/LaundryFront/Body" unique_id=1107002230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+shape = SubResource("above_door")
+
+[node name="Left" type="CollisionShape3D" parent="FarWalls/LaundryFront/Body" unique_id=847609140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+shape = SubResource("shop_side")
+
+[node name="Right" type="CollisionShape3D" parent="FarWalls/LaundryFront/Body" unique_id=451775453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+shape = SubResource("shop_side")
+
+[node name="LaundryBack" type="Node3D" parent="FarWalls" unique_id=1322952902]
+script = ExtResource("cut_wall_s")
+reach = 8
+
+[node name="Wall" parent="FarWalls/LaundryBack" unique_id=87809161 instance=ExtResource("laundry_back")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, 4)
+
+[node name="Edge" parent="FarWalls/LaundryBack" unique_id=460566156 instance=ExtResource("laundry_back_edge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, 4)
+
+[node name="Body" type="StaticBody3D" parent="FarWalls/LaundryBack" unique_id=1568943769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 1.35, 4.125)
+
+[node name="Shape" type="CollisionShape3D" parent="FarWalls/LaundryBack/Body" unique_id=2124433008]
+shape = SubResource("box_11_2p7_0p25")
+
+[node name="ApartmentDoor" type="Node3D" parent="." unique_id=824036827 groups=["clickable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7, 0, -9)
+script = ExtResource("level_door_s")
+leads_to = "res://apartment_office.tscn"
+other_door = "StreetDoor"
+
+[node name="Model" parent="ApartmentDoor" unique_id=401407075 instance=ExtResource("apartment_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, 0)
+
+[node name="ApartmentSteps" type="StaticBody3D" parent="." unique_id=678054739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.55, 0.15, -9)
+
+[node name="Shape" type="CollisionShape3D" parent="ApartmentSteps" unique_id=1280088619]
+shape = SubResource("box_0p9_0p3_2p5")
+
+[node name="Laundry" type="Node3D" parent="." unique_id=869848082]
+
+[node name="Model" parent="Laundry" unique_id=167758351 instance=ExtResource("laundry")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, 9)
+
+[node name="WashersBack" type="StaticBody3D" parent="Laundry" unique_id=1617448390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9, 0.525, 4.625)
+
+[node name="Shape" type="CollisionShape3D" parent="Laundry/WashersBack" unique_id=2290264]
+shape = SubResource("box_6p4_1p05_0p75")
+
+[node name="Sink" type="StaticBody3D" parent="Laundry" unique_id=712748501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.25, 0.475, 4.6)
+
+[node name="Shape" type="CollisionShape3D" parent="Laundry/Sink" unique_id=253822737]
+shape = SubResource("box_0p9_0p95_0p7")
+
+[node name="WashersFront" type="StaticBody3D" parent="Laundry" unique_id=669567330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3, 0.525, 13.375)
+
+[node name="Shape" type="CollisionShape3D" parent="Laundry/WashersFront" unique_id=553204376]
+shape = SubResource("box_4p8_1p05_0p75")
+
+[node name="Bench" type="StaticBody3D" parent="Laundry" unique_id=1870701508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9, 0.25, 13.46)
+
+[node name="Shape" type="CollisionShape3D" parent="Laundry/Bench" unique_id=166515843]
+shape = SubResource("box_2p4_0p5_0p52")
+
+[node name="Table1" type="StaticBody3D" parent="Laundry" unique_id=788360111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.1, 0.45, 9)
+
+[node name="Shape" type="CollisionShape3D" parent="Laundry/Table1" unique_id=345117585]
+shape = SubResource("box_2p4_0p9_0p9")
+
+[node name="Table2" type="StaticBody3D" parent="Laundry" unique_id=413376558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0.45, 9)
+
+[node name="Shape" type="CollisionShape3D" parent="Laundry/Table2" unique_id=1419286545]
+shape = SubResource("box_2p4_0p9_0p9")
+
+[node name="Basket1" type="StaticBody3D" parent="Laundry" unique_id=704067017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0.4, 6.4)
+
+[node name="Shape" type="CollisionShape3D" parent="Laundry/Basket1" unique_id=1563530511]
+shape = SubResource("box_0p72_0p8_0p54")
+
+[node name="Basket2" type="StaticBody3D" parent="Laundry" unique_id=833399774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, 0.4, 11.6)
+
+[node name="Shape" type="CollisionShape3D" parent="Laundry/Basket2" unique_id=61348807]
+shape = SubResource("box_0p72_0p8_0p54")
+
+[node name="SoapMachine" type="StaticBody3D" parent="Laundry" unique_id=1413492797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4, 0.75, 10.85)
+
+[node name="Shape" type="CollisionShape3D" parent="Laundry/SoapMachine" unique_id=2035084810]
+shape = SubResource("box_0p6_1p5_0p9")
+
+[node name="Tubes" type="OmniLight3D" parent="Laundry" unique_id=539968199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.5, 9)
+light_color = Color(0.8, 0.93, 0.74, 1)
+light_energy = 2.2
+shadow_enabled = true
+omni_range = 8.5
+omni_attenuation = 1.2
+script = ExtResource("bad_light_s")
+flicker_chance = 0.15
+depth = 0.5
+
+[node name="SinkTube" type="OmniLight3D" parent="Laundry" unique_id=474646593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 2.5, 7)
+light_color = Color(0.8, 0.93, 0.74, 1)
+light_energy = 1.2
+omni_range = 6.0
+
+[node name="Props" type="Node3D" parent="." unique_id=718258875]
+
+[node name="Clutter" parent="Props" unique_id=1478957259 instance=ExtResource("clutter")]
+
+[node name="HydrantBody" type="StaticBody3D" parent="Props" unique_id=1279884298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.375, -4.6)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/HydrantBody" unique_id=1333682919]
+shape = SubResource("box_0p4_0p75_0p4")
+
+[node name="MailboxBody" type="StaticBody3D" parent="Props" unique_id=1559676875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 0.65, -1.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/MailboxBody" unique_id=1282379167]
+shape = SubResource("box_0p6_1p3_0p6")
+
+[node name="Bin1Body" type="StaticBody3D" parent="Props" unique_id=2050145831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9, 0.45, 5)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Bin1Body" unique_id=1773721756]
+shape = SubResource("box_0p5_0p9_0p5")
+
+[node name="Bin2Body" type="StaticBody3D" parent="Props" unique_id=258459889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 0.45, 5.05)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Bin2Body" unique_id=1083689113]
+shape = SubResource("box_0p5_0p9_0p5")
+
+[node name="Bin3Body" type="StaticBody3D" parent="Props" unique_id=286014174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.45, 14.6)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Bin3Body" unique_id=1230729644]
+shape = SubResource("box_0p5_0p9_0p5")
+
+[node name="Sedan" parent="Props" unique_id=1568347835 instance=ExtResource("sedan")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2.4, 0, 14)
+
+[node name="SedanTrunk" parent="Props" unique_id=1758946624 instance=ExtResource("sedan_trunk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 15.33)
+
+[node name="SedanBody" type="StaticBody3D" parent="Props" unique_id=571681475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.475, 14)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/SedanBody" unique_id=789636714]
+shape = SubResource("box_1p92_0p95_5p2")
+
+[node name="SedanCabin" type="StaticBody3D" parent="Props" unique_id=1191178003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 1.2, 14.1)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/SedanCabin" unique_id=754107185]
+shape = SubResource("box_1p6_0p5_2p2")
+
+[node name="Dumpster" parent="Props" unique_id=1917062028 instance=ExtResource("dumpster")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 2.25)
+
+[node name="DumpsterBody" type="StaticBody3D" parent="Props" unique_id=268778953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0.675, 2.25)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/DumpsterBody" unique_id=929271985]
+shape = SubResource("box_2p3_1p35_1p36")
+
+[node name="Camp" parent="Props" unique_id=1493518546 instance=ExtResource("camp")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -21.1, 0, 3.4)
+
+[node name="CampBoxes" type="StaticBody3D" parent="Props" unique_id=1810420803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.35, 0.45, 1.775)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/CampBoxes" unique_id=1778689116]
+shape = SubResource("box_0p8_0p9_1p75")
+
+[node name="CampBags" type="StaticBody3D" parent="Props" unique_id=87869640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.1, 0.4, 4.75)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/CampBags" unique_id=1814429043]
+shape = SubResource("box_1p5_0p8_1p2")
+
+[node name="CampBed" type="StaticBody3D" parent="Props" unique_id=42972757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.675, 0.3, 3.4)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/CampBed" unique_id=1305695701]
+shape = SubResource("box_1p55_0p6_2")
+
+[node name="CampStove" type="StaticBody3D" parent="Props" unique_id=1571477274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.15, 0.25, 3.3)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/CampStove" unique_id=909581095]
+shape = SubResource("box_0p4_0p5_0p9")
+
+[node name="Fence1" parent="Props" unique_id=630689807 instance=ExtResource("fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.6, 0, -1.7)
+
+[node name="Fence2" parent="Props" unique_id=1680166715 instance=ExtResource("fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.6, 0, -5.7)
+
+[node name="Fence3" parent="Props" unique_id=2081070111 instance=ExtResource("fence")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -22.6, 0, -9.7)
+
+[node name="Fence4" parent="Props" unique_id=1152438056 instance=ExtResource("fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.6, 0, -13.7)
+
+[node name="Fence5" parent="Props" unique_id=1551708101 instance=ExtResource("fence")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -13.7)
+
+[node name="FenceWestBody" type="StaticBody3D" parent="Props" unique_id=296683589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.6, 1.15, -5.7)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/FenceWestBody" unique_id=176257444]
+shape = SubResource("box_0p2_2p3_12")
+
+[node name="FenceNorthBody" type="StaticBody3D" parent="Props" unique_id=1680831259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1.15, -13.7)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/FenceNorthBody" unique_id=2079908912]
+shape = SubResource("box_8_2p3_0p2")
+
+[node name="Barrier1" parent="Props" unique_id=1811425585 instance=ExtResource("barrier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 24.4)
+
+[node name="Barrier2" parent="Props" unique_id=115307462 instance=ExtResource("barrier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24.4)
+
+[node name="Barrier3" parent="Props" unique_id=598231068 instance=ExtResource("barrier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 24.4)
+
+[node name="BarrierBody" type="StaticBody3D" parent="Props" unique_id=547549473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 24.4)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/BarrierBody" unique_id=424245703]
+shape = SubResource("box_7_1p2_0p2")
+
+[node name="Barrier4" parent="Props" unique_id=1009872973 instance=ExtResource("barrier")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 18.4, 0, -27.2)
+
+[node name="Barrier5" parent="Props" unique_id=495564954 instance=ExtResource("barrier")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 18.4, 0, -24.8)
+
+[node name="BarrierEastBody" type="StaticBody3D" parent="Props" unique_id=20602061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0.6, -26)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/BarrierEastBody" unique_id=1587397794]
+shape = SubResource("box_0p2_1p2_4p8")
+
+[node name="LaundrySign" parent="Props" unique_id=220280058 instance=ExtResource("laundry_sign")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 0, 13.9)
+
+[node name="Glow" type="OmniLight3D" parent="Props/LaundrySign" unique_id=1886875106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 3.2, 0)
+light_color = Color(1, 0.06, 0.1, 1)
+light_energy = 2.6
+omni_range = 7.0
+script = ExtResource("bad_light_s")
+flicker_chance = 0.12
+depth = 0.5
+
+[node name="SignPole" type="StaticBody3D" parent="Props" unique_id=807718401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 1.35, 13.9)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/SignPole" unique_id=1660047891]
+shape = SubResource("box_0p2_2p7_0p2")
+
+[node name="Lamps" type="Node3D" parent="." unique_id=2126201117]
+
+[node name="AlleyLamp" parent="Lamps" unique_id=1529738795 instance=ExtResource("streetlamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.2, 0, 5.4)
+
+[node name="Light" type="SpotLight3D" parent="Lamps/AlleyLamp" unique_id=1220065957]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 5.65, 1.45)
+light_color = Color(1, 0.76, 0.45, 1)
+light_energy = 9.0
+shadow_enabled = true
+spot_range = 11.0
+spot_angle = 56.0
+spot_angle_attenuation = 0.7
+script = ExtResource("bad_light_s")
+
+[node name="AlleyLampBody" type="StaticBody3D" parent="Lamps" unique_id=1187232486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 1.35, 5.4)
+
+[node name="Shape" type="CollisionShape3D" parent="Lamps/AlleyLampBody" unique_id=1804601466]
+shape = SubResource("box_0p24_2p7_0p24")
+
+[node name="CarLamp" parent="Lamps" unique_id=1320604908 instance=ExtResource("streetlamp")]
+transform = Transform3D(-0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866025, -4.1, 0, 18.6)
+
+[node name="Light" type="SpotLight3D" parent="Lamps/CarLamp" unique_id=118261752]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 5.65, 1.45)
+light_color = Color(1, 0.74, 0.48, 1)
+light_energy = 8.0
+shadow_enabled = true
+spot_range = 11.0
+spot_angle = 56.0
+spot_angle_attenuation = 0.7
+
+[node name="CarLampBody" type="StaticBody3D" parent="Lamps" unique_id=1898396973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 1.35, 18.6)
+
+[node name="Shape" type="CollisionShape3D" parent="Lamps/CarLampBody" unique_id=980920602]
+shape = SubResource("box_0p24_2p7_0p24")
+
+[node name="FarLamp" parent="Lamps" unique_id=1702810973 instance=ExtResource("streetlamp")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4, 0, -13)
+
+[node name="Light" type="SpotLight3D" parent="Lamps/FarLamp" unique_id=2109421748]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 5.65, 1.45)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 8.0
+shadow_enabled = true
+spot_range = 11.0
+spot_angle = 56.0
+spot_angle_attenuation = 0.7
+script = ExtResource("bad_light_s")
+flicker_chance = 0.3
+depth = 0.9
+
+[node name="FarLampBody" type="StaticBody3D" parent="Lamps" unique_id=1935118817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.35, -13)
+
+[node name="Shape" type="CollisionShape3D" parent="Lamps/FarLampBody" unique_id=1054326395]
+shape = SubResource("box_0p24_2p7_0p24")
+
+[node name="CornerLamp" parent="Lamps" unique_id=643929206 instance=ExtResource("streetlamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9, 0, -20.7)
+
+[node name="Light" type="SpotLight3D" parent="Lamps/CornerLamp" unique_id=1831420394]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 5.65, 1.45)
+light_color = Color(1, 0.74, 0.45, 1)
+light_energy = 8.0
+shadow_enabled = true
+spot_range = 11.0
+spot_angle = 56.0
+spot_angle_attenuation = 0.7
+
+[node name="CornerLampBody" type="StaticBody3D" parent="Lamps" unique_id=445745881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.35, -20.7)
+
+[node name="Shape" type="CollisionShape3D" parent="Lamps/CornerLampBody" unique_id=512304345]
+shape = SubResource("box_0p24_2p7_0p24")
+
+[node name="DoorLight" type="OmniLight3D" parent="Lamps" unique_id=1411957500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 2.5, -9)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 2.2
+omni_range = 6.0
+script = ExtResource("bad_light_s")
+flicker_chance = 0.2
+
+[node name="LaneLight" type="OmniLight3D" parent="Lamps" unique_id=1988619247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.6, 2.6, 1)
+light_color = Color(1, 0.62, 0.34, 1)
+light_energy = 2.4
+omni_range = 8.0
+
+[node name="StoveLight" type="OmniLight3D" parent="Lamps" unique_id=746311202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 0.75, 3.4)
+light_color = Color(1, 0.6, 0.3, 1)
+light_energy = 1.6
+omni_range = 4.0
+script = ExtResource("bad_light_s")
+flicker_chance = 0.8
+depth = 0.5
+
+[node name="Moon" type="DirectionalLight3D" parent="Lamps" unique_id=1417696954]
+transform = Transform3D(0.819152, -0.40558, 0.40558, 0, 0.707107, 0.707107, -0.573576, -0.579228, 0.579228, 0, 20, 0)
+light_color = Color(0.45, 0.58, 0.95, 1)
+light_energy = 0.13
+light_specular = 0.0
+
+[node name="People" type="Node3D" parent="." unique_id=163168555]
+
+[node name="HomelessMan" type="StaticBody3D" parent="People" unique_id=1601200785]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -21.1, 0, 3.4)
+script = ExtResource("bystander_s")
+
+[node name="Model" parent="People/HomelessMan" unique_id=1820499377 instance=ExtResource("homeless_man")]
+
+[node name="Shape" type="CollisionShape3D" parent="People/HomelessMan" unique_id=1230128794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("HomelessMan")
+
+[node name="OldWoman" type="StaticBody3D" parent="People" unique_id=1537200002]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15.25, 0, 5.2)
+script = ExtResource("bystander_s")
+
+[node name="Model" parent="People/OldWoman" unique_id=1852940259 instance=ExtResource("old_woman")]
+
+[node name="Shape" type="CollisionShape3D" parent="People/OldWoman" unique_id=477561110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("OldWoman")
+
+[node name="Rain" type="GPUParticles3D" parent="." unique_id=1581398434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 13.5)
+cast_shadow = 0
+amount = 500
+lifetime = 0.45
+preprocess = 1.0
+visibility_aabb = AABB(-16, -10, -16, 32, 14, 32)
+process_material = SubResource("rain_fall")
+draw_pass_1 = SubResource("rain_drop")
+script = ExtResource("rain_s")
+
+[node name="LaundryShelter" type="GPUParticlesCollisionBox3D" parent="." unique_id=705431615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 2, 9)
+size = Vector3(11, 4, 10)
+
+[node name="Sounds" type="Node3D" parent="." unique_id=248114321]
+
+[node name="RainSound" type="AudioStreamPlayer" parent="Sounds" unique_id=1892521979]
+stream = ExtResource("drizzle")
+volume_db = -16.0
+autoplay = true
+
+[node name="Wind" type="AudioStreamPlayer" parent="Sounds" unique_id=50103418]
+stream = ExtResource("wind")
+volume_db = -20.0
+autoplay = true
+
+[node name="DistantMusic" type="AudioStreamPlayer" parent="Sounds" unique_id=1306537948]
+stream = ExtResource("distant_music")
+volume_db = -19.0
+autoplay = true
+
+[node name="WashingMachine" type="AudioStreamPlayer3D" parent="Sounds" unique_id=166236548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0.6, 4.7)
+stream = ExtResource("washing_machine")
+volume_db = -10.0
+unit_size = 4.0
+autoplay = true
+max_distance = 28.0
+
+[node name="SignBuzz" type="AudioStreamPlayer3D" parent="Sounds" unique_id=1330502089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 3.7, 13.9)
+stream = ExtResource("neon_buzz")
+volume_db = -20.0
+unit_size = 3.0
+autoplay = true
+max_distance = 20.0
+
+[node name="Humming" type="AudioStreamPlayer3D" parent="Sounds" unique_id=784233488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.25, 1.4, 5)
+stream = ExtResource("humming")
+volume_db = -4.0
+unit_size = 5.0
+autoplay = true
+max_distance = 32.0
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1574138235 groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, 13.5)
+collision_layer = 2
+script = ExtResource("1_xlvrj")
+
+[node name="BodyShape" type="CollisionShape3D" parent="Player" unique_id=1228227501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("CapsuleShape3D_aaydp")
+
+[node name="Bishop" parent="Player" unique_id=685336984 instance=ExtResource("2_aaydp")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Leonard" parent="." unique_id=1059453418 instance=ExtResource("4_tvt2r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 11.9)
+
+[node name="WalkableArea" type="NavigationRegion3D" parent="." unique_id=597412218]
+script = ExtResource("9_walk")
+
+[node name="ClickMarker" type="MeshInstance3D" parent="." unique_id=1150414811]
+visible = false
+cast_shadow = 0
+mesh = SubResource("ring")
+
+[node name="RetroLook" type="CanvasLayer" parent="." unique_id=1338216919 groups=["retro_look"]]
+layer = 0
+script = ExtResource("7_look")
+
+[node name="Picture" type="ColorRect" parent="RetroLook" unique_id=217005980]
+material = SubResource("picture")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="IsoCamera" type="Camera3D" parent="." unique_id=901857421]
+transform = Transform3D(0.707107, -0.454519, 0.541675, 0, 0.766044, 0.642788, -0.707107, -0.454519, 0.541675, 10.8335, 13.7558, 13.0335)
+projection = 1
+current = true
+size = 5.5
+script = ExtResource("6_cam")
+
+[node name="SoftLight" type="DirectionalLight3D" parent="IsoCamera" unique_id=527449546]
+light_color = Color(1, 0.9, 0.78, 1)
+light_energy = 0.15
+light_specular = 0.0
+
+[node name="DialogueBox" parent="." unique_id=1346237629 instance=ExtResource("5_ogoi0")]

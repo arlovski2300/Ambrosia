@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://2qafn7lp8fp"]
+
+[ext_resource type="Texture2D" uid="uid://dvf4hi312b00u" path="res://area_01/textures/brick_red.png" id="1_rpm74"]
+
+[resource]
+albedo_color = Color(0.82, 0.78, 0.72, 1)
+albedo_texture = ExtResource("1_rpm74")
+metallic_specular = 0.15
+roughness = 0.9
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 2
