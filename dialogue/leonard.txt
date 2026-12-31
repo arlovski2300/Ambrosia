@@ -1,0 +1,50 @@
+// LEONARD'S CONVERSATION
+//
+// # name              starts a section. The first one is where the talk begins.
+// Leonard: Hello.     someone says a line.
+// - Reply -> name     a reply the player can pick, and the section it goes to.
+// -> name             jump to a section without a reply.
+// end                 use this as the name to finish the talk.
+//
+// Lines that start with // are notes. The game ignores them.
+
+
+# start
+Leonard: This place gives me the creeps, Bishop.
+Leonard: What do you want to do?
+- What do you make of this place? -> place
+- Are you doing okay? -> okay
+- Let's keep moving. -> bye
+
+
+# place
+Leonard: Condemned, and it smells like it.
+Leonard: Everyone should have cleared out of here by now.
+- Someone could still be here. -> someone
+- Let's talk about something else. -> start
+
+
+# someone
+Leonard: That's what I'm afraid of.
+-> start
+
+
+# okay
+Leonard: I've been better. Just don't leave me behind.
+- I won't. -> promise
+- No promises. -> no_promises
+
+
+# promise
+Leonard: Good. I'm right beside you.
+-> end
+
+
+# no_promises
+Leonard: Funny. Really funny.
+-> end
+
+
+# bye
+Leonard: Right behind you.
+-> end

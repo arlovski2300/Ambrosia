@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bymylxpheqq07"]
+
+[sub_resource type="StandardMaterial3D" id="tint"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.25, 0.035)
+
+[resource]
+next_pass = SubResource("tint")
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.25, 1)
+grow = true
+grow_amount = 0.025

@@ -1,0 +1,59 @@
+// THE DESK LADY'S CONVERSATION
+// Same rules as leonard.txt. Change anything you like, save, and press E on her again.
+
+
+# start
+Desk Lady: We're closed.
+Bishop: The sign says vacancy.
+Desk Lady: The sign's a liar. So are most people with a badge.
+-> questions
+
+
+# questions
+Desk Lady: Make it quick, fed. I'm at a good part.
+- I just need a few answers. -> answers
+- What are you reading? -> book
+- How'd you know I had a badge? -> badge
+- Get your feet off the desk. -> feet
+- Forget it. -> bye
+
+
+# answers
+Desk Lady: And I need a new hip and a week in Reno.
+Desk Lady: Got a warrant?
+- Not yet. -> no_warrant
+- Do I need one? -> no_warrant
+- Someone could be in danger. -> danger
+
+
+# no_warrant
+Desk Lady: Then you've got a real nice view of my shoes.
+-> questions
+
+
+# danger
+Desk Lady: Honey, it's a motel. Somebody's always in danger.
+Desk Lady: Last fed who said that left without paying for his room.
+-> questions
+
+
+# book
+Desk Lady: It's about a cop who minds his own business.
+Desk Lady: It's fiction.
+-> questions
+
+
+# badge
+Desk Lady: Shoulder holster. Cheap tie. Walks in like he pays the rent.
+Desk Lady: And the big fella behind you breathes like a wiretap.
+-> questions
+
+
+# feet
+Desk Lady: Get yours out of my lobby.
+-> questions
+
+
+# bye
+Desk Lady: Best idea a fed ever had.
+-> end
