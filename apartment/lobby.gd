@@ -12,8 +12,10 @@ var wall_is_cut := false
 
 
 func _process(_delta: float) -> void:
-	office.visible = door.is_open
+	if not player:
+		return  # This scene was started by itself. Run "apartment f1.tscn" instead.
 	var in_office := player.global_position.z < door.global_position.z
+	office.visible = door.is_open or in_office
 	if in_office != wall_is_cut:
 		cut_wall(in_office)
 

@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="test-game"
+config/name="Ambrosia"
 config/version="0.2.0"
 run/main_scene="res://area_01/area_01.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
@@ -21,6 +21,7 @@ config/icon="res://icon.svg"
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 CoverLoader="*res://cover/cover_loader.gd"
 RetroAnimation="*res://retro_animation.gd"
+Inventory="*res://inventory/inventory.gd"
 
 [display]
 

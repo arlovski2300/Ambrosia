@@ -123,13 +123,25 @@ func spot_beside(thing: Node3D) -> Vector3:
 ## The person or door the mouse is pointing at. (Everything in the "clickable" group.)
 func thing_under_mouse() -> Node3D:
 	var camera := get_viewport().get_camera_3d()
+	var best: Node3D = null
+	var best_miss := 1.0  # 0 is right in the middle of it, 1 is on its edge.
 	for thing: Node3D in get_tree().get_nodes_in_group("clickable"):
-		var feet := camera.unproject_position(thing.global_position + Vector3.UP * 0.2)
-		var head := camera.unproject_position(thing.global_position + Vector3.UP * 1.7)
+		if not thing.is_visible_in_tree():
+			continue
+		var low: float = thing.click_low if "click_low" in thing else 0.2
+		var high: float = thing.click_high if "click_high" in thing else 1.7
+		var feet := camera.unproject_position(thing.global_position + Vector3.UP * low)
+		var head := camera.unproject_position(thing.global_position + Vector3.UP * high)
+		var reach := feet.distance_to(head) * 0.22
+		if "click_radius" in thing:
+			var beside := thing.global_position + Vector3.UP * low + camera.global_basis.x
+			reach = feet.distance_to(camera.unproject_position(beside)) * thing.click_radius
 		var closest := Geometry2D.get_closest_point_to_segment(mouse, feet, head)
-		if mouse.distance_to(closest) < feet.distance_to(head) * 0.22:
-			return thing
-	return null
+		var miss := mouse.distance_to(closest) / reach
+		if miss < best_miss and (not thing.has_method("can_click") or thing.can_click()):
+			best = thing
+			best_miss = miss
+	return best
 
 
 ## Outline whatever the mouse is pointing at.
@@ -145,7 +157,9 @@ func update_highlight() -> void:
 
 func set_outline(thing: Node3D, outline: Material) -> void:
 	if thing:
-		for mesh: MeshInstance3D in thing.find_children("*", "MeshInstance3D", true, false):
+		var meshes: Array = thing.get_outlined() if thing.has_method("get_outlined") \
+				else thing.find_children("*", "MeshInstance3D", true, false)
+		for mesh: MeshInstance3D in meshes:
 			mesh.material_overlay = outline
 
 
@@ -170,6 +184,17 @@ func talk_to(person: Node3D) -> void:
 	dialogue.start(person.dialogue_file)
 	await dialogue.finished
 	person.talking_to = null
+	talking_to = null
+
+
+## Look at something and show some words about it.
+func read(thing: Node3D, words: String) -> void:
+	path.clear()
+	going_to = null
+	holding = false
+	talking_to = thing
+	dialogue.say(words)
+	await dialogue.finished
 	talking_to = null
 
 

@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://dg8g6w3j1weaq" path="res://retro_look.gd" id="7_look"]
 [ext_resource type="Shader" uid="uid://bycvcb5hstrq0" path="res://retro_look.gdshader" id="8_shader"]
 [ext_resource type="Script" uid="uid://cuj4o3pfjvkrw" path="res://walkable_area.gd" id="9_walk"]
+[ext_resource type="PackedScene" path="res://apartment/floor1.tscn" id="10_floor1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_aaydp"]
 radius = 0.3
@@ -55,6 +56,8 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 
 [node name="Lobby" parent="." unique_id=2068801594 instance=ExtResource("3_paeaj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0016546249, 0, 0.00064861774)
+
+[node name="Floor1" parent="." unique_id=429311347 instance=ExtResource("10_floor1")]
 
 [node name="Leonard" parent="." unique_id=592403078 instance=ExtResource("4_tvt2r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 3.3)

@@ -49,6 +49,19 @@
 [ext_resource type="AudioStream" uid="uid://ciwok3h0stq8o" path="res://area_01/sounds/wind.wav" id="wind"]
 [ext_resource type="PackedScene" uid="uid://bqhp85op1xla7" path="res://area_01/models/yard_wall.glb" id="yard_wall"]
 
+[ext_resource type="Script" path="res://apartment/back_door.gd" id="back_door_s"]
+[ext_resource type="Material" path="res://area_01/materials/metal_rust.tres" id="back_door_rust"]
+[ext_resource type="Material" path="res://area_01/materials/metal_dark.tres" id="back_door_dark"]
+
+[sub_resource type="BoxMesh" id="back_door_frame"]
+size = Vector3(0.94, 2.12, 0.06)
+
+[sub_resource type="BoxMesh" id="back_door_leaf"]
+size = Vector3(0.8, 2.02, 0.12)
+
+[sub_resource type="BoxMesh" id="back_door_handle"]
+size = Vector3(0.05, 0.22, 0.2)
+
 [sub_resource type="Environment" id="night"]
 background_mode = 1
 ambient_light_source = 2
@@ -511,11 +524,38 @@ shape = SubResource("box_11_2p7_0p25")
 [node name="ApartmentDoor" type="Node3D" parent="." unique_id=824036827 groups=["clickable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7, 0, -9)
 script = ExtResource("level_door_s")
-leads_to = "res://apartment_office.tscn"
+leads_to = "res://apartment f1.tscn"
 other_door = "StreetDoor"
 
 [node name="Model" parent="ApartmentDoor" unique_id=401407075 instance=ExtResource("apartment_door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, 0)
+
+[node name="MaintenanceDoor" type="Node3D" parent="." groups=["clickable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, 1.55)
+script = ExtResource("back_door_s")
+is_outside = true
+wall = NodePath("../FarWalls/ApartmentAlley")
+leads_to = "res://apartment f1.tscn"
+other_door = "Floor1BackDoor"
+walk_spot = Vector3(0, 0, 0.8)
+friend_spot = Vector3(-1.1, 0, 1.1)
+
+[node name="Model" type="Node3D" parent="MaintenanceDoor"]
+
+[node name="Frame" type="MeshInstance3D" parent="MaintenanceDoor/Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, 0)
+mesh = SubResource("back_door_frame")
+material_override = ExtResource("back_door_dark")
+
+[node name="Leaf" type="MeshInstance3D" parent="MaintenanceDoor/Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.01, 0)
+mesh = SubResource("back_door_leaf")
+material_override = ExtResource("back_door_rust")
+
+[node name="Handle" type="MeshInstance3D" parent="MaintenanceDoor/Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.0, 0)
+mesh = SubResource("back_door_handle")
+material_override = ExtResource("back_door_dark")
 
 [node name="ApartmentSteps" type="StaticBody3D" parent="." unique_id=678054739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.55, 0.15, -9)

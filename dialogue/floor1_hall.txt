@@ -1,0 +1,7 @@
+// Starts by itself when Bishop walks into the f1 hall.
+// How to write these is explained in leonard.txt.
+
+# start
+Lenny: Are you sure about this? Is Shaw worth a staff infection?
+Bishop: We've been in worse places. Stay sharp. No telling who's still running around this dump.
+-> end

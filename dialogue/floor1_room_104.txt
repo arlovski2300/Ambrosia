@@ -1,0 +1,6 @@
+// Starts by itself when Bishop walks into room 104.
+// How to write these is explained in leonard.txt.
+
+# start
+Lenny: Jesus Christ. What i tell ya. Staff infection.
+-> end

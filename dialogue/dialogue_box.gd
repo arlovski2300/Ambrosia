@@ -37,6 +37,14 @@ func start(path: String) -> void:
 		go_to(sections.keys()[0])
 
 
+## Show a few words without a text file, like when looking at something.
+func say(words: String) -> void:
+	file_name = "these words"
+	sections = {"start": {"lines": [{"speaker": "", "text": words}], "choices": [], "next": "end"}}
+	panel.show()
+	go_to("start")
+
+
 func close() -> void:
 	panel.hide()
 	typing = false
